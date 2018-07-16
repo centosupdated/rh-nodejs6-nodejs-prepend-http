@@ -8,7 +8,7 @@
 
 Name:           %{?scl_prefix}nodejs-%{module_name}
 Version:        1.0.1
-Release:        7%{?dist}
+Release:        8%{?dist}
 Summary:        Prepend http:// to humanized URLs like todomvc.com and localhost
 
 License:        MIT
@@ -17,7 +17,7 @@ Source0:        https://github.com/sindresorhus/prepend-http/archive/v%{version}
 BuildArch:      noarch
 ExclusiveArch:  %{nodejs_arches} noarch
 
-BuildRequires:  %{?scl_prefix}nodejs-devel
+BuildRequires:  %{?scl_prefix}runtime
 
 %if 0%{?enable_tests}
 BuildRequires:  %{?scl_prefix}npm(ava)
@@ -53,6 +53,9 @@ node test.js
 %{nodejs_sitelib}/%{module_name}
 
 %changelog
+* Mon May 28 2018 Zuzana Svetlikova <zsvetlik@redhat.com> - 1.0.1-8
+- Resolves: RHBZ#1543198, rebuild for multiarch
+
 * Tue Feb 16 2016 Zuzana Svetlikova <zsvetlik@redhat.com> - 1.0.1-7
 - Use macro in -runtime dependency
 
